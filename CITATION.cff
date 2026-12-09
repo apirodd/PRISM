@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "PRISM: A Physically Interpretable and Noise-Portable Descriptor of Channel Dynamics for Motion Sensing and Zone-Type Inference"
+type: software
+authors:
+  - family-names: Piroddi
+    given-names: Andrea
+  - family-names: Kanakis
+    given-names: Aldo   # check the form of the given name used in the paper
+  - family-names: Opoku Agyeman
+    given-names: Michael
+license: MIT
+date-released: 2026-12-09
+repository-code: https://github.com/apirodd/PRISM
+version: v1.0.0
+doi: 10.5281/zenodo.25022875
