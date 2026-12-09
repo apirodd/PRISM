@@ -1,0 +1,7 @@
+classifier,model,prism,speed,speed_vz,speed_prism
+lineare,zone,0.6995,0.7217,0.9147,0.7639
+lineare,atc,0.5377,0.4669,0.7002,0.5552
+lineare,atc_behav,0.4997,0.4197,0.6487,0.5088
+non lineare,zone,0.7034,0.7656,0.9262,0.7818
+non lineare,atc,0.5607,0.6401,0.7070,0.6311
+non lineare,atc_behav,0.5228,0.6040,0.6636,0.5935

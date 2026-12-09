@@ -1,0 +1,4 @@
+condition,shape(3)_matched,shape(3)_mismatched,phi(6)_matched,phi(6)_mismatched,phi_WH(7)_matched,phi_WH(7)_mismatched,phi+(10)_matched,phi+(10)_mismatched
+native,0.4578,0.4578,0.6320,0.6320,0.6895,0.6895,0.6983,0.6983
+cfo_20,0.4178,0.4087,0.4883,0.3181,0.5038,0.3323,0.5383,0.3358
+aligned,0.4484,0.4704,0.5142,0.5094,0.6021,0.5580,0.6134,0.5736

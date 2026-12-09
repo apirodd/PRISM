@@ -1,0 +1,55 @@
+python3 -I atc_reproduce.py atc-20121114.csv out   (9 Dec 2026; archive atc-20121114.7z, 210,783,358 bytes,
+SHA-256 6036e36130d927f1a7796157c3fbcebe36117faa8080738a8ca9a65e355dd236; atc_speeds.py unchanged)
+
+  15,606,041 righe | 18,145 persone | passo mediano 45 ms (22 Hz) | durata 10.9 h | x [-42, 48] m, y [-28, 24] m
+inizio 2012-11-14 09:33 | fine 20:26 (ora di Osaka)
+  1,392,622 finestre da 0.5 s | valide 1,378,650 | scartate: incomplete 13,830, salti 142 | correlazione con la velocita' del tracciatore 0.866
+
+Spazio percorribile: 1189 m2 | larghezza locale massima 14.0 m | corridoio 589 m2, intermedio 291 m2, bordo aperto 156 m2, aperto 153 m2 | finestre fuori dallo spazio percorribile: 0.000
+
+===== P1. Velocita' per fascia di larghezza locale (finestre da 0.5 s) =====
+larghezza [m]      finestre  quota  fermi   in movimento:   10%   25%   50%   75%   90%  media
+0 - 4                11,262   0.01   0.03                  0.62  0.90  1.15  1.39  1.61   1.15
+4 - 6               146,641   0.11   0.20                  0.27  0.47  0.99  1.30  1.57   0.95
+6 - 8               645,575   0.47   0.12                  0.32  0.62  1.04  1.33  1.59   1.01
+8 - 10              375,775   0.27   0.10                  0.35  0.68  1.04  1.33  1.58   1.02
+10 - 12              32,018   0.02   0.04                  0.56  0.86  1.14  1.41  1.68   1.15
+12 - 14              58,766   0.04   0.14                  0.32  0.58  0.92  1.20  1.44   0.91
+bordo aperto        108,512   0.08   0.24                  0.26  0.39  0.81  1.23  1.50   0.85
+
+===== P2. Corridoio (larghezza < 9 m) contro spazio aperto (almeno 14 m) | soglie provvisorie =====
+zona           finestre  fermi  0.2-0.7  > 0.7   in movimento:   10%   25%   50%   75%   90%  media dev.std   nel benchmark
+corridoio       862,549   0.13     0.26   0.62                  0.31  0.60  1.04  1.33  1.59   1.00    0.48   1.0-1.6 m/s, mai fermi
+intermedio      356,101   0.09     0.22   0.68                  0.37  0.71  1.05  1.33  1.59   1.03    0.46
+bordo aperto    108,512   0.24     0.34   0.42                  0.26  0.39  0.81  1.23  1.50   0.85    0.49
+aperto           51,387   0.15     0.29   0.56                  0.31  0.55  0.90  1.19  1.43   0.89    0.42   0.6-1.2 m/s, mai fermi
+
+===== P3. Tachimetro ideale: corridoio contro spazio aperto dalla sola velocita' | accuratezza bilanciata, caso 0.50 =====
+  finestra 0.5 s        0.543
+  5 s                   0.631
+  5 s, sola mediana     0.591
+  (finestre: 862,549 in corridoio, 51,387 in spazio aperto; blocchi: 80,745)
+
+summary: rows 15606041 | people_rows 18145 | windows 1378650 | people_windows 18129 | hours 10.88 | area_m2 1189.375
+         start 2012-11-14 09:33:08 JST | end 2012-11-14 20:26:09 JST
+
+===== P4. Finestre e velocita' per luogo =====
+luogo                 finestre  persone  modo lento  mediana in cammino
+corridoio est          708,854   11,149        0.33                1.15
+corridoio ovest         95,373    3,123        0.27                1.19
+corridoio nord          23,740    2,194        0.08                1.14
+aperto                  51,387    1,895        0.33                1.03
+corridoio (tutto)      862,549   14,636        0.31                1.16
+
+===== P5. Due luoghi distinti dalla sola velocita' di N passanti | accuratezza bilanciata, caso 0.50 =====
+coppia                                     N=1     N=5    N=20    N=50   N=100   N=200
+corridoio (tutto) / aperto               0.533   0.614   0.686   0.775   0.838   0.918
+corridoio est / aperto                   0.531   0.612   0.705   0.798   0.870   0.920
+corridoio ovest / aperto                 0.563   0.624   0.744   0.848   0.930   0.986
+corridoio nord / aperto                  0.534   0.613   0.738   0.835   0.916   0.981
+corridoio est / corridoio ovest          0.508   0.539   0.572   0.631   0.652   0.718
+corridoio est / corridoio nord           0.524   0.623   0.721   0.802   0.908   0.971
+corridoio ovest / corridoio nord         0.546   0.608   0.707   0.770   0.850   0.900
+
+The speed histogram written by this run (atc_speed_hist.csv) is byte-identical to data/atc_speed_hist.csv
+used for the Matterport3D benchmark with measured speeds.

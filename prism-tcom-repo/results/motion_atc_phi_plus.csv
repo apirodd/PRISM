@@ -1,0 +1,4 @@
+model,matched,deployed,recall_corridor,recall_open,recall_room,recall_stairs
+zone,0.6995,0.6995,0.7652,0.5191,0.9568,0.5568
+atc,0.5377,0.5417,0.2975,0.2629,0.8863,0.7042
+atc_behav,0.4997,0.5006,0.2820,0.2767,0.7462,0.6942

@@ -1,0 +1,9 @@
+classifier,model,prism,speed,speed_vz,speed_prism
+lineare,zone,0.6995,0.7217,0.9147,0.7639
+lineare,uniform,0.3244,0.2487,0.2487,0.3229
+lineare,room_walk_50,0.5715,0.5599,0.7553,0.6315
+lineare,pause_50,0.4538,0.3552,0.4820,0.4647
+lineare,behav,0.4984,0.4560,0.6258,0.5223
+non lineare,zone,0.7034,0.7656,0.9262,0.7818
+non lineare,uniform,0.3104,0.2538,0.2538,0.3168
+non lineare,behav,0.5077,0.5570,0.6711,0.5639

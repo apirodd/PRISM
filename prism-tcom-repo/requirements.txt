@@ -1,0 +1,8 @@
+# Analysis (all experiments except ray tracing). Versions used for the reproductions of 9 Dec 2026;
+# the Colab runs used numpy 2.4.6.
+numpy>=2.4
+scipy>=1.18
+pandas>=3.0
+scikit-learn>=1.9
+h5py>=3.16
+matplotlib>=3.11

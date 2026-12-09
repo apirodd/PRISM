@@ -1,0 +1,5 @@
+condition,shape(3)_matched,shape(3)_mismatched,phi(6)_matched,phi(6)_mismatched,phi_WH(7)_matched,phi_WH(7)_mismatched,phi+(10)_matched,phi+(10)_mismatched
+native,0.4578,0.4578,0.6320,0.6320,0.6895,0.6895,0.6983,0.6983
+ap_strong_1,0.3799,0.3245,0.5733,0.5583,0.6107,0.5701,0.6308,0.5835
+ap_strong_2,0.4371,0.4314,0.6256,0.6224,0.6807,0.6766,0.6929,0.6853
+ap_rand_1,0.2979,0.2878,0.4410,0.4074,0.4561,0.4421,0.4822,0.4509

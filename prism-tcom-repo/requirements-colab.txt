@@ -1,0 +1,8 @@
+# Ray tracing of the Matterport3D benchmark (Google Colab, GPU runtime). Versions of the runs in the paper.
+sionna-rt==2.2.1
+mitsuba==3.9.1
+numpy==2.4.6
+plyfile
+fast_simplification
+scipy
+scikit-learn

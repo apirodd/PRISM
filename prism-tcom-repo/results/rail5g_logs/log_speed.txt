@@ -1,0 +1,57 @@
+  take 1: 277 finestre valide su 1643 | velocita' media 0.82 m/s, sotto 0.1 m/s: 0.025
+  take 2: 157 finestre valide su 1610 | velocita' media 0.76 m/s, sotto 0.1 m/s: 0.089
+  take 3: 315 finestre valide su 1717 | velocita' media 0.89 m/s, sotto 0.1 m/s: 0.035
+  take 4: 200 finestre valide su 1347 | velocita' media 0.99 m/s, sotto 0.1 m/s: 0.015
+  take 5: 74 finestre valide su 806 | velocita' media 0.96 m/s, sotto 0.1 m/s: 0.027
+  take 6: 137 finestre valide su 990 | velocita' media 0.93 m/s, sotto 0.1 m/s: 0.015
+  take 7: 87 finestre valide su 1799 | velocita' media 0.96 m/s, sotto 0.1 m/s: 0.000
+  take 8: 158 finestre valide su 2126 | velocita' media 0.87 m/s, sotto 0.1 m/s: 0.006
+
+===== M0. Correlazione di Spearman di ogni coefficiente con la velocita' vera | per registrazione =====
+coeff.       take 1   take 2   take 3   take 4   take 5   take 6   take 7   take 8  mediana  segno
+kappa          0.25    -0.06    -0.03     0.09     0.05    -0.07     0.14    -0.01     0.02     no
+rho_eff        0.49     0.76     0.48     0.22     0.16     0.36     0.30     0.53     0.42    si'
+zeta          -0.28    -0.66    -0.34    -0.16    -0.10    -0.30    -0.04    -0.44    -0.29    si'
+delta          0.56     0.77     0.53     0.18     0.04     0.33     0.34     0.55     0.44    si'
+mu             0.61     0.78     0.59     0.21     0.01     0.39     0.39     0.57     0.48    si'
+eta           -0.52    -0.73    -0.51    -0.24    -0.08    -0.36    -0.22    -0.56    -0.44    si'
+PE            -0.20    -0.39    -0.04     0.03     0.04    -0.04     0.03    -0.12    -0.04     no
+rho            0.49     0.57     0.37     0.20     0.05     0.25     0.42     0.45     0.39    si'
+r             -0.54    -0.65    -0.33    -0.15     0.05    -0.28    -0.25    -0.49    -0.31     no
+|lam|          0.69     0.76     0.53     0.23    -0.01     0.36     0.42     0.53     0.48     no
+potenza        0.13    -0.06     0.03    -0.07    -0.05     0.00     0.03    -0.03    -0.01     no
+pot. std       0.16     0.25     0.05     0.05     0.24     0.05    -0.12    -0.02     0.05     no
+
+===== M. Velocita' dai coefficienti | una registrazione esclusa a turno, 1405 finestre =====
+velocita' vera: media 0.89 m/s, dev. std 0.29 | errore assoluto medio predicendo la media: 0.212 m/s
+ingresso                    Spearman      [min, max]     R^2      [min, max]  MAE m/s
+PRISM shape (3)                 0.48    [0.23, 0.80]    0.35   [-0.66, 0.73]    0.142
+PRISM phi (6)                   0.52    [0.04, 0.80]    0.73    [0.51, 0.86]    0.094
+PRISM phi_WH (7)                0.51    [0.10, 0.82]    0.75    [0.39, 0.92]    0.083
+PRISM phi+ (10)                 0.52   [-0.04, 0.83]    0.81    [0.56, 0.94]    0.075
+mu da solo                      0.44    [0.01, 0.78]    0.35   [-0.44, 0.70]    0.143
+PRISM phi+ non lineare          0.54    [0.19, 0.82]    0.81    [0.49, 0.94]    0.069
+potenza ricevuta                0.17    [0.04, 0.34]    0.03   [-0.74, 0.29]    0.177
+sola posizione (x, y)           0.12   [-0.19, 0.33]   -0.34   [-1.00, 0.05]    0.205
+posizione + PRISM phi+          0.54    [0.05, 0.84]    0.82    [0.51, 0.95]    0.067
+
+===== N. Fermo (< 0.1 m/s, 40 finestre) contro in marcia (> 0.8 m/s, 1097) | caso 0.50 =====
+  PRISM shape (3)           0.980
+  PRISM phi (6)             0.997
+  PRISM phi_WH (7)          1.000
+  PRISM phi+ (10)           1.000
+  potenza ricevuta          0.903
+  sola posizione (x, y)     0.628
+
+===== O. Pavimento statico (Prop. 3) | fermo: 16 finestre sotto 0.02 m/s; in marcia: 1097 sopra 0.8 m/s =====
+coeff.      previsto   fermo (mediana)        [25%, 75%]   in marcia
+kappa              -             0.121    [0.085, 0.151]       0.152
+rho_eff            -             3.673    [3.193, 4.485]       8.134
+zeta               -             0.575    [0.468, 0.687]       0.323
+delta              -             0.049    [0.038, 0.113]       0.166
+mu                 -             0.281    [0.258, 0.404]       0.579
+eta                -             0.549    [0.445, 0.677]       0.261
+PE             0.858             0.427    [0.279, 0.521]       0.188
+rho            0.535             0.964    [0.947, 0.967]       0.976
+r              0.361             0.420    [0.362, 0.493]       0.177
+|lam|          0.362             0.590    [0.560, 0.617]       0.948

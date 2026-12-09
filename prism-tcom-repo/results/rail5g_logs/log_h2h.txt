@@ -1,0 +1,104 @@
+  v vera 0.5 m/s -> WiSpeed 0.50, covarianza 0.52
+  v vera 1.0 m/s -> WiSpeed 1.01, covarianza 1.09
+  v vera 1.5 m/s -> WiSpeed 1.49, covarianza 1.50
+[OK] stimatori di riferimento
+  take 1: 277 finestre (W=32)
+  take 2: 157 finestre (W=32)
+  take 3: 315 finestre (W=32)
+  take 4: 200 finestre (W=32)
+  take 5: 74 finestre (W=32)
+  take 6: 137 finestre (W=32)
+  take 7: 87 finestre (W=32)
+  take 8: 158 finestre (W=32)
+[canary] stesse finestre, stesse velocita' e stessi coefficienti di rail5g_speed.py
+
+===== Q. Confronto diretto sulla velocita' | W = 32 (0.32 s) | 1405 finestre, una registrazione esclusa a turno =====
+velocita' vera: media 0.89 m/s | WiSpeed senza picco: 15.2% delle finestre
+metodo                              MAE m/s    R^2  Spearman  MAPE >0.3   differenza di MAE da PRISM [IC 95%]
+PRISM phi+ (10)                       0.075   0.87      0.62       8.3%   
+PRISM delta, mu                       0.110   0.71      0.55      11.1%   +0.035 [+0.028, +0.042]
+ACF appresa (10 ritardi)              0.084   0.85      0.61       8.8%   +0.009 [+0.004, +0.014]
+ACF potenza, primo massimo (J0^2) (senza addestramento)    0.304  -1.01      0.23      27.8%   +0.229 [+0.211, +0.248]
+ACF potenza, primo massimo (J0^2) (calibrato)    0.197  -0.06     -0.15      17.3%   +0.122 [+0.104, +0.141]
+Covarianza (senza addestramento)      0.244  -0.04      0.54      26.6%   +0.170 [+0.154, +0.186]
+Covarianza (calibrato)                0.157   0.50      0.54      14.7%   +0.082 [+0.073, +0.092]
+Differenza positiva = errore maggiore di PRISM. Bootstrap appaiato per blocchi di 10 finestre consecutive.
+
+fascia [m/s]   finestre   PRISM phi+ (10)   PRISM delta, mu  ACF appresa (10   ACF potenza, pri  ACF potenza, pri  Covarianza (senz  Covarianza (cali
+0.0-0.3             135             0.096             0.259             0.118             0.686             0.797             0.103             0.379
+0.3-0.7             114             0.128             0.186             0.095             0.193             0.409             0.125             0.156
+0.7-0.9             127             0.102             0.120             0.093             0.203             0.121             0.207             0.082
+0.9-1.3            1022             0.060             0.078             0.075             0.275             0.101             0.278             0.134
+(errore assoluto medio per fascia di velocita' vera)
+  take 1: 38 finestre (W=64)
+  take 2: 16 finestre (W=64)
+  take 3: 36 finestre (W=64)
+  take 4: 17 finestre (W=64)
+  take 5: 6 finestre (W=64)
+  take 6: 8 finestre (W=64)
+  take 7: 5 finestre (W=64)
+  take 8: 8 finestre (W=64)
+
+===== Q. Confronto diretto sulla velocita' | W = 64 (0.64 s), poche finestre: solo indicativo | 134 finestre, una registrazione esclusa a turno =====
+velocita' vera: media 0.85 m/s | WiSpeed senza picco: 3.7% delle finestre
+metodo                              MAE m/s    R^2  Spearman  MAPE >0.3   differenza di MAE da PRISM [IC 95%]
+PRISM phi+ (10)                       0.094   0.84      0.70      12.3%   
+PRISM delta, mu                       0.103   0.74      0.69      11.0%   +0.009 [-0.006, +0.023]
+ACF appresa (10 ritardi)              0.082   0.88      0.75       9.1%   -0.012 [-0.032, +0.003]
+ACF potenza, primo massimo (J0^2) (senza addestramento)    0.354  -1.46      0.28      36.7%   +0.260 [+0.202, +0.313]
+ACF potenza, primo massimo (J0^2) (calibrato)    0.222  -0.07      0.17      23.0%   +0.128 [+0.094, +0.168]
+Covarianza (senza addestramento)      0.235   0.08      0.64      25.9%   +0.141 [+0.095, +0.181]
+Covarianza (calibrato)                0.154   0.54      0.64      16.2%   +0.060 [+0.032, +0.086]
+Differenza positiva = errore maggiore di PRISM. Bootstrap appaiato per blocchi di 10 finestre consecutive.
+
+fascia [m/s]   finestre   PRISM phi+ (10)   PRISM delta, mu  ACF appresa (10   ACF potenza, pri  ACF potenza, pri  Covarianza (senz  Covarianza (cali
+0.0-0.3              11             0.098             0.263             0.130             0.543             0.795             0.124             0.370
+0.3-0.7              17             0.166             0.125             0.080             0.168             0.327             0.095             0.151
+0.7-0.9              17             0.112             0.095             0.082             0.280             0.079             0.235             0.062
+0.9-1.3              89             0.076             0.080             0.076             0.380             0.158             0.275             0.145
+(errore assoluto medio per fascia di velocita' vera)
+  take 1: contesto 64 campioni calcolato
+  take 2: contesto 64 campioni calcolato
+  take 3: contesto 64 campioni calcolato
+  take 4: contesto 64 campioni calcolato
+  take 5: contesto 64 campioni calcolato
+  take 6: contesto 64 campioni calcolato
+  take 7: contesto 64 campioni calcolato
+  take 8: contesto 64 campioni calcolato
+
+===== Q2. Metodi di riferimento con contesto di 64 campioni (0.64 s), PRISM a 0.32 s | stesse finestre =====
+contesto disponibile per 1399 finestre su 1405; unita' radio usate: mediana 7
+metodo                              MAE m/s    R^2  Spearman  MAPE >0.3
+PRISM phi+ (10), 0.32 s               0.075   0.87      0.62       8.3%
+ACF appresa, 0.32 s                   0.084   0.85      0.61       8.8%
+ACF potenza, primo massimo (J0^2) (senza addestr.), 0.64 s    0.372  -1.74      0.27      37.8%
+ACF potenza, primo massimo (J0^2) (calibrato), 0.64 s    0.204  -0.00      0.20      17.8%
+   ACF potenza, primo massimo (J0^2): nessuna stima in 2.5% delle finestre
+Covarianza (senza addestr.), 0.64 s    0.256  -0.11      0.53      27.6%
+Covarianza (calibrato), 0.64 s        0.159   0.45      0.52      14.8%
+   Covarianza: nessuna stima in 0.0% delle finestre
+  take 1: contesto 128 campioni calcolato
+  take 2: contesto 128 campioni calcolato
+  take 3: contesto 128 campioni calcolato
+  take 4: contesto 128 campioni calcolato
+  take 5: contesto 128 campioni calcolato
+  take 6: contesto 128 campioni calcolato
+  take 7: contesto 128 campioni calcolato
+  take 8: contesto 128 campioni calcolato
+
+===== Q2. Metodi di riferimento con contesto di 128 campioni (1.28 s), PRISM a 0.32 s | stesse finestre =====
+contesto disponibile per 1204 finestre su 1405; unita' radio usate: mediana 5
+metodo                              MAE m/s    R^2  Spearman  MAPE >0.3
+PRISM phi+ (10), 0.32 s               0.076   0.87      0.63       8.6%
+ACF appresa, 0.32 s                   0.085   0.85      0.63       9.0%
+ACF potenza, primo massimo (J0^2) (senza addestr.), 1.28 s    0.422  -2.13      0.24      45.0%
+ACF potenza, primo massimo (J0^2) (calibrato), 1.28 s    0.212   0.01      0.17      18.7%
+   ACF potenza, primo massimo (J0^2): nessuna stima in 0.0% delle finestre
+Covarianza (senza addestr.), 1.28 s    0.278  -0.24      0.50      29.7%
+Covarianza (calibrato), 1.28 s        0.175   0.36      0.49      16.2%
+   Covarianza: nessuna stima in 0.0% delle finestre
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/rail5g_headtohead.py", line 236, in <module>
+    snr_portability(root, cache, S)
+    ^^^^^^^^^^^^^^^
+NameError: name 'snr_portability' is not defined

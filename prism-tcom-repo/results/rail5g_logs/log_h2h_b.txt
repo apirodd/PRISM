@@ -1,0 +1,34 @@
+
+===== Q3. Trasferibilita' fra SNR: addestramento all'SNR nativo, prova con rumore aggiunto | MAE [m/s] =====
+SNR di prova         PRISM originale      PRISM compensato      ACF appresa (10)    ACF riaddestrata
+native                         0.075                 0.077                 0.084               0.084
+snr_10                         0.134                 0.080                 0.262               0.095
+snr_5                          0.198                 0.093                 0.395               0.112
+snr_0                          0.221                 0.133                 0.515               0.125
+snr_-5                         0.146                 0.305                 0.590               0.148
+errore predicendo la media: 0.212 m/s
+  v vera 0.3 m/s -> WiSpeed (paper) 0.28 m/s su 9 sotto-finestre (atteso circa 0.27)
+  v vera 0.5 m/s -> WiSpeed (paper) 0.45 m/s su 18 sotto-finestre (atteso circa 0.46)
+  v vera 1.0 m/s -> WiSpeed (paper) 0.78 m/s su 17 sotto-finestre (atteso circa 0.92)
+  v vera 1.5 m/s -> WiSpeed (paper) 0.88 m/s su 18 sotto-finestre (atteso circa 1.37)
+  nota: a 100 Hz il picco cade a 3-4 campioni dall'origine sopra 1 m/s e la stima si sposta verso il basso;
+  il paper lavora a 1500 Hz. L = 2 e q = 0.75 sono la scelta piu' favorevole trovata sui canali sintetici.
+[OK] WiSpeed come nel paper
+  take 1: WiSpeed (paper) calcolato
+  take 2: WiSpeed (paper) calcolato
+  take 3: WiSpeed (paper) calcolato
+  take 4: WiSpeed (paper) calcolato
+  take 5: WiSpeed (paper) calcolato
+  take 6: WiSpeed (paper) calcolato
+  take 7: WiSpeed (paper) calcolato
+  take 8: WiSpeed (paper) calcolato
+
+===== Q4. WiSpeed come nel paper (derivata dell'ACF, regressione locale, v = 0.54 lambda / tau, mediana) | stesse finestre =====
+metodo                                        stime  MAE m/s    R^2  Spearman  MAPE >0.3
+PRISM phi+ (10), 0.32 s                        1405    0.075   0.87      0.62       8.3%
+WiSpeed (paper), senza addestramento, 0.32 s   1314    0.326  -1.37      0.16      26.9%
+WiSpeed (paper), calibrato, 0.32 s             1314    0.214   0.05     -0.17      21.2%
+   solo finestre con stima e v > 0.3 m/s (1190): MAPE 27.2%, mediana stima/vera 0.79
+WiSpeed (paper), senza addestramento, contesto 1.28 s   1204    0.319  -1.02      0.11      26.7%
+WiSpeed (paper), calibrato, contesto 1.28 s    1204    0.217   0.07     -0.14      21.9%
+   solo finestre con stima e v > 0.3 m/s (1084): MAPE 27.1%, mediana stima/vera 0.78

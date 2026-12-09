@@ -1,0 +1,117 @@
+
+===== A. Registrazioni =====
+  take 1:  277 finestre | media 0.82 mediana 0.97 min 0.00 max 1.27 | sotto 0.2 m/s 0.072
+  take 2:  157 finestre | media 0.76 mediana 1.01 min 0.00 max 1.27 | sotto 0.2 m/s 0.172
+  take 3:  315 finestre | media 0.89 mediana 1.01 min 0.00 max 1.30 | sotto 0.2 m/s 0.057
+  take 4:  200 finestre | media 0.99 mediana 1.02 min 0.01 max 1.74 | sotto 0.2 m/s 0.025
+  take 5:   74 finestre | media 0.96 mediana 1.02 min 0.02 max 1.07 | sotto 0.2 m/s 0.054
+  take 6:  137 finestre | media 0.93 mediana 1.02 min 0.05 max 1.37 | sotto 0.2 m/s 0.029
+  take 7:   87 finestre | media 0.96 mediana 1.00 min 0.34 max 1.18 | sotto 0.2 m/s 0.000
+  take 8:  158 finestre | media 0.87 mediana 1.02 min 0.03 max 1.32 | sotto 0.2 m/s 0.089
+  tutte: 1405 finestre | media 0.886 mediana 1.012 min 0.002 max 1.744
+
+===== B. Allineamento di fase: per registrazione e sull'insieme =====
+
+===== M. Velocita' dai coefficienti | allineamento common | una registrazione esclusa a turno, 1405 finestre =====
+velocita' vera: media 0.89 m/s, dev. std 0.29 | errore assoluto medio predicendo la media: 0.212 m/s
+ingresso                    Spearman      [min, max]     R^2      [min, max]  MAE m/s
+PRISM shape (3)                 0.48    [0.23, 0.80]    0.35   [-0.66, 0.73]    0.142
+PRISM phi (6)                   0.52    [0.04, 0.80]    0.73    [0.51, 0.86]    0.094
+PRISM phi_WH (7)                0.51    [0.10, 0.82]    0.75    [0.39, 0.92]    0.083
+PRISM phi+ (10)                 0.52   [-0.04, 0.83]    0.81    [0.56, 0.94]    0.075
+mu da solo                      0.44    [0.01, 0.78]    0.35   [-0.44, 0.70]    0.143
+PRISM phi+ non lineare          0.54    [0.19, 0.82]    0.81    [0.49, 0.94]    0.069
+potenza ricevuta                0.17    [0.04, 0.34]    0.03   [-0.74, 0.29]    0.177
+sola posizione (x, y)           0.12   [-0.19, 0.33]   -0.34   [-1.00, 0.05]    0.205
+posizione + PRISM phi+          0.54    [0.05, 0.84]    0.82    [0.51, 0.95]    0.067
+  [common] insieme delle finestre, phi+ lineare: MAE 0.0748 R2 0.875 Spearman 0.623
+
+===== N. Fermo (< 0.1 m/s, 40 finestre) contro in marcia (> 0.8 m/s, 1097) | caso 0.50 =====
+  PRISM shape (3)           0.980
+  PRISM phi (6)             0.997
+  PRISM phi_WH (7)          1.000
+  PRISM phi+ (10)           1.000
+  potenza ricevuta          0.903
+  sola posizione (x, y)     0.628
+
+===== O. Pavimento statico (Prop. 3) | fermo: 16 finestre sotto 0.02 m/s; in marcia: 1097 sopra 0.8 m/s =====
+coeff.      previsto   fermo (mediana)        [25%, 75%]   in marcia
+kappa              -             0.121    [0.085, 0.151]       0.152
+rho_eff            -             3.673    [3.193, 4.485]       8.134
+zeta               -             0.575    [0.468, 0.687]       0.323
+delta              -             0.049    [0.038, 0.113]       0.166
+mu                 -             0.281    [0.258, 0.404]       0.579
+eta                -             0.549    [0.445, 0.677]       0.261
+PE             0.858             0.427    [0.279, 0.521]       0.188
+rho            0.535             0.964    [0.947, 0.967]       0.976
+r              0.361             0.420    [0.362, 0.493]       0.177
+|lam|          0.362             0.590    [0.560, 0.617]       0.948
+
+===== M0. Correlazione di Spearman di ogni coefficiente con la velocita' vera | per registrazione =====
+coeff.       take 1   take 2   take 3   take 4   take 5   take 6   take 7   take 8  mediana  segno
+kappa          0.25    -0.06    -0.03     0.09     0.05    -0.07     0.14    -0.01     0.02     no
+rho_eff        0.49     0.76     0.48     0.22     0.16     0.36     0.30     0.53     0.42    si'
+zeta          -0.28    -0.66    -0.34    -0.16    -0.10    -0.30    -0.04    -0.44    -0.29    si'
+delta          0.56     0.77     0.53     0.18     0.04     0.33     0.34     0.55     0.44    si'
+mu             0.61     0.78     0.59     0.21     0.01     0.39     0.39     0.57     0.48    si'
+eta           -0.52    -0.73    -0.51    -0.24    -0.08    -0.36    -0.22    -0.56    -0.44    si'
+PE            -0.20    -0.39    -0.04     0.03     0.04    -0.04     0.03    -0.12    -0.04     no
+rho            0.49     0.57     0.37     0.20     0.05     0.25     0.42     0.45     0.39    si'
+r             -0.54    -0.65    -0.33    -0.15     0.05    -0.28    -0.25    -0.49    -0.31     no
+|lam|          0.69     0.76     0.53     0.23    -0.01     0.36     0.42     0.53     0.48     no
+potenza        0.13    -0.06     0.03    -0.07    -0.05     0.00     0.03    -0.03    -0.01     no
+pot. std       0.16     0.25     0.05     0.05     0.24     0.05    -0.12    -0.02     0.05     no
+  take 1: 277 finestre valide su 1643 | velocita' media 0.82 m/s, sotto 0.1 m/s: 0.025
+  take 2: 157 finestre valide su 1610 | velocita' media 0.76 m/s, sotto 0.1 m/s: 0.089
+  take 3: 315 finestre valide su 1717 | velocita' media 0.89 m/s, sotto 0.1 m/s: 0.035
+  take 4: 200 finestre valide su 1347 | velocita' media 0.99 m/s, sotto 0.1 m/s: 0.015
+  take 5: 74 finestre valide su 806 | velocita' media 0.96 m/s, sotto 0.1 m/s: 0.027
+  take 6: 137 finestre valide su 990 | velocita' media 0.93 m/s, sotto 0.1 m/s: 0.015
+  take 7: 87 finestre valide su 1799 | velocita' media 0.96 m/s, sotto 0.1 m/s: 0.000
+  take 8: 158 finestre valide su 2126 | velocita' media 0.87 m/s, sotto 0.1 m/s: 0.006
+
+===== M. Velocita' dai coefficienti | allineamento per_ru | una registrazione esclusa a turno, 1405 finestre =====
+velocita' vera: media 0.89 m/s, dev. std 0.29 | errore assoluto medio predicendo la media: 0.212 m/s
+ingresso                    Spearman      [min, max]     R^2      [min, max]  MAE m/s
+PRISM shape (3)                 0.28   [-0.01, 0.56]    0.19   [-0.59, 0.62]    0.162
+PRISM phi (6)                   0.46    [0.07, 0.77]    0.67    [0.39, 0.81]    0.107
+PRISM phi_WH (7)                0.47    [0.25, 0.77]    0.74    [0.47, 0.90]    0.085
+PRISM phi+ (10)                 0.50    [0.11, 0.81]    0.79    [0.58, 0.93]    0.079
+mu da solo                      0.43    [0.14, 0.77]    0.30   [-0.38, 0.61]    0.156
+PRISM phi+ non lineare          0.49    [0.08, 0.82]    0.80    [0.54, 0.94]    0.072
+potenza ricevuta                0.17    [0.04, 0.34]    0.03   [-0.74, 0.29]    0.177
+sola posizione (x, y)           0.12   [-0.19, 0.33]   -0.34   [-1.00, 0.05]    0.205
+posizione + PRISM phi+          0.50    [0.08, 0.82]    0.80    [0.52, 0.94]    0.072
+  [per_ru] insieme delle finestre, phi+ lineare: MAE 0.0827 R2 0.846 Spearman 0.572
+  take 1: 277 finestre valide su 1643 | velocita' media 0.82 m/s, sotto 0.1 m/s: 0.025
+  take 2: 157 finestre valide su 1610 | velocita' media 0.76 m/s, sotto 0.1 m/s: 0.089
+  take 3: 315 finestre valide su 1717 | velocita' media 0.89 m/s, sotto 0.1 m/s: 0.035
+  take 4: 200 finestre valide su 1347 | velocita' media 0.99 m/s, sotto 0.1 m/s: 0.015
+  take 5: 74 finestre valide su 806 | velocita' media 0.96 m/s, sotto 0.1 m/s: 0.027
+  take 6: 137 finestre valide su 990 | velocita' media 0.93 m/s, sotto 0.1 m/s: 0.015
+  take 7: 87 finestre valide su 1799 | velocita' media 0.96 m/s, sotto 0.1 m/s: 0.000
+  take 8: 158 finestre valide su 2126 | velocita' media 0.87 m/s, sotto 0.1 m/s: 0.006
+
+===== M. Velocita' dai coefficienti | allineamento none | una registrazione esclusa a turno, 1405 finestre =====
+velocita' vera: media 0.89 m/s, dev. std 0.29 | errore assoluto medio predicendo la media: 0.212 m/s
+ingresso                    Spearman      [min, max]     R^2      [min, max]  MAE m/s
+PRISM shape (3)                 0.49    [0.12, 0.79]    0.63    [0.27, 0.87]    0.108
+PRISM phi (6)                   0.48    [0.10, 0.79]    0.63    [0.29, 0.87]    0.108
+PRISM phi_WH (7)                0.49    [0.15, 0.79]    0.63    [0.28, 0.88]    0.107
+PRISM phi+ (10)                 0.49    [0.16, 0.79]    0.64    [0.29, 0.88]    0.107
+mu da solo                      0.10    [0.02, 0.18]   -0.12   [-0.41, 0.03]    0.209
+PRISM phi+ non lineare          0.46    [0.19, 0.78]    0.70    [0.15, 0.92]    0.085
+potenza ricevuta                0.17    [0.04, 0.34]    0.03   [-0.74, 0.29]    0.177
+sola posizione (x, y)           0.12   [-0.19, 0.33]   -0.34   [-1.00, 0.05]    0.205
+posizione + PRISM phi+          0.46    [0.01, 0.78]    0.72    [0.23, 0.93]    0.082
+  [none] insieme delle finestre, phi+ lineare: MAE 0.1087 R2 0.745 Spearman 0.571
+
+===== C. Trasferimento fra tipi di zona (ridge sui dieci coefficienti) =====
+  corridoi -> aperta                 R2 0.933 MAE 0.0699 | 929 -> 231 finestre
+  aperta -> corridoi                 R2 0.823 MAE 0.0833 | 231 -> 929 finestre
+  corridoi+aperta -> intera area     R2 0.862 MAE 0.0760 | 1160 -> 245 finestre
+  intera area -> corridoi+aperta     R2 0.824 MAE 0.0854 | 245 -> 1160 finestre
+
+===== D. SNR nativo (pavimento di rumore cieco, prism_denoise) =====
+  SNR nativo: media 21.44 dB, mediana 21.06 dB, [25%, 75%] = [18.4, 24.1]
+  mediana per registrazione: 1:23.5 2:18.2 3:21.2 4:21.0 5:18.2 6:20.3 7:21.7 8:21.5
