@@ -2,7 +2,7 @@
 
 Code and result files for the paper
 
-> A. Piroddi, A. Kanakis, M. Opoku Agyeman, "PRISM: A Physically Interpretable and Noise-Portable
+> A. Piroddi, T. Kanakis, M. Opoku Agyeman, "PRISM: A Physically Interpretable and Noise-Portable
 > Descriptor of Channel Dynamics for Motion Sensing and Zone-Type Inference", submitted to
 > *IEEE Transactions on Communications*, 2026.
 
